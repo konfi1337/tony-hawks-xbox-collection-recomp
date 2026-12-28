@@ -82,4 +82,6 @@ The script fetches pinned SDL and native dependencies, builds an Android ARM64 A
 
 The Android host and controls are adapted from [THPS4-Port-Android](https://github.com/UnknuwProjects/THPS4-Port-Android) at `7627505b8cdbdaa09b6e0f486e06be1a43be123e`. The Xbox runtime and translator are based on [XboxXBERecomp](https://github.com/UnknuwProjects/XboxXBERecomp) at `1ee7d18290fae42e9c1e10c4fc73c3e6c6e8cb12`. The frame and symbol configuration uses [thug2-nx](https://github.com/ip-xc/thug2-nx). The on-device ARM64 compiler and compatibility headers are from [SCDA-XBERecomp-android](https://github.com/mogeldev/SCDA-XBERecomp-android). Third-party notices are in `app/src/main/assets/licenses`; see the corresponding [compiler source archive](https://github.com/mogeldev/SCDA-XBERecomp-android/releases/download/v1.0.0/SCDA-Android-1.0.0-rc.1-corresponding-source.zip).
 
+Developed with assistance from OpenAI Codex.
+
 THXC is distributed under [GPL-3.0](LICENSE); third-party components retain their licenses. Game names and trademarks belong to their owners.

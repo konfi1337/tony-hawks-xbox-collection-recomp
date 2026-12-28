@@ -1,0 +1,4 @@
+releases/thxc-3-beta.apk filter=lfs diff=lfs merge=lfs -text
+releases/thxc-4-beta.apk filter=lfs diff=lfs merge=lfs -text
+releases/thxc-5-beta.apk filter=lfs diff=lfs merge=lfs -text
+releases/thxc-6-beta.apk filter=lfs diff=lfs merge=lfs -text

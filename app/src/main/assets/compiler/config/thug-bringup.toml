@@ -1,0 +1,246 @@
+# Experimental guest profile for the THUG retail v2 XBE, XDK 5659.
+# Validated code: SHA-256 78b3e111...386cee6 or European 3f1d7e91...9f01fe7.
+# See the THUG section in README.md for the translation check.
+[xbe]
+path = "assets/default.xbe"
+title = 0x4156002D
+entry = 0x177C54
+xdk = 5659
+out = "out/thug-guest"
+partitions = 64
+code_sections = [".text", "D3D", "D3DX", "XGRPH", "DSOUND", "WMADEC", "XNET", "XPP"]
+code_prefixes = ["BINK"]
+
+[symbols]
+# Unique matches to the 5849 library signatures, with addresses masked.
+CDirectSoundStream_AddRef                       = 0x1BF080
+CDirectSoundStream_Discontinuity                = 0x1BF17C
+CDirectSoundStream_Flush                        = 0x1BF1C9
+CDirectSoundStream_FlushEx                      = 0x1BF32D
+CDirectSoundStream_GetInfo                      = 0x1BF115
+CDirectSoundStream_GetStatus                    = 0x1BF214
+CDirectSoundStream_Pause                        = 0x1BF2DC
+CDirectSoundStream_Process                      = 0x1BF265
+CDirectSoundStream_Release                      = 0x1BF0C7
+CDirectSoundStream_SetMixBinVolumes             = 0x1BF830
+CDirectSoundStream_SetVolume                    = 0x1BF7DE
+D3DDevice_Begin                                 = 0x18C180
+D3DDevice_CreatePixelShader                     = 0x191EC0
+D3DDevice_CreateVertexShader                    = 0x1915F0
+D3DDevice_SetRenderStateNotInline               = 0x18D270
+D3DDevice_SetRenderState_BackFillMode           = 0x18D980
+D3DDevice_SetRenderState_CullMode               = 0x18D610
+D3DDevice_SetRenderState_EdgeAntiAlias          = 0x18D540
+D3DDevice_SetRenderState_FillMode               = 0x18D930
+D3DDevice_SetRenderState_FogColor               = 0x18D5C0
+D3DDevice_SetRenderState_FrontFace              = 0x18D680
+D3DDevice_SetRenderState_LogicOp                = 0x18D8D0
+D3DDevice_SetRenderState_MultiSampleMask        = 0x18E870
+D3DDevice_SetRenderState_NormalizeNormals       = 0x18D6C0
+D3DDevice_SetRenderState_SampleAlpha            = 0x18E8C0
+D3DDevice_SetRenderState_ShadowFunc             = 0x18D580
+D3DDevice_SetRenderState_Simple                 = 0x18D240
+D3DDevice_SetRenderState_TwoSidedLighting       = 0x18D9E0
+D3DDevice_SetRenderState_VertexBlend            = 0x18DA60
+D3DDevice_SetStreamSource                       = 0x191860
+D3DDevice_SetTextureState_BorderColor           = 0x18DC30
+D3DDevice_SetTextureState_ColorKeyColor         = 0x18DC70
+D3DDevice_SetVertexShaderConstant1Fast          = 0x191730
+D3DDevice_SetVertexShaderConstantNotInlineFast  = 0x191780
+D3DDevice_SwitchTexture                         = 0x18F080
+D3D_InternalAddRef                              = 0x18EB90
+D3D_InternalRelease                             = 0x18ED20
+DirectSoundCreate                               = 0x1C0C7D
+DirectSoundCreateBuffer                         = 0x1C0CC4
+DirectSoundCreateStream                         = 0x1C0D1B
+DirectSoundDoWork                               = 0x1BF9E8
+IDirectSoundBuffer_GetCurrentPosition           = 0x1BF955
+IDirectSoundBuffer_GetStatus                    = 0x1BF939
+IDirectSoundBuffer_Lock                         = 0x1BF991
+IDirectSoundBuffer_Play                         = 0x1BF8FD
+IDirectSoundBuffer_Release                      = 0x1BE95C
+IDirectSoundBuffer_SetBufferData                = 0x1C0368
+IDirectSoundBuffer_SetCurrentPosition           = 0x1BF975
+IDirectSoundBuffer_SetFrequency                 = 0x1BFDF5
+IDirectSoundBuffer_SetHeadroom                  = 0x1BF8C5
+IDirectSoundBuffer_SetVolume                    = 0x1BF8A9
+IDirectSoundBuffer_Stop                         = 0x1BF921
+IDirectSoundBuffer_Unlock                       = 0x1BE957
+IDirectSound_CreateSoundBuffer                  = 0x1C0A93
+IDirectSound_Release                            = 0x1BE941
+IDirectSound_SetI3DL2Listener                   = 0x1C0AB7
+Lock2DSurface                                   = 0x195AE0
+XInitDevices                                    = 0x200EF3
+XInputClose                                     = 0x2019E8
+XInputGetState                                  = 0x2019F4
+XInputSetState                                  = 0x201A67
+XLaunchNewImageA                                = 0x175D43
+XMountUtilityDrive                              = 0x177509
+XNetCreateKey                                   = 0x1F8AC1
+XNetGetEthernetLinkStatus                       = 0x18AD87
+XNetGetTitleXnAddr                              = 0x1F8AF9
+XNetRandom                                      = 0x1F8AB6
+_CIacos                                         = 0x182920
+_CIasin                                         = 0x182854
+crt_acos                                        = 0x18293D
+crt_asin                                        = 0x182871
+crt_pow                                         = 0x183330
+recvfrom                                        = 0x1F8B60
+sendto                                          = 0x1F8B7A
+
+# Verified entries from instruction and call-site comparisons in the 5659 image.
+BinkDoFrame                                     = 0x1E4020
+BinkNextFrame                                   = 0x1E4630
+BinkWait                                        = 0x1E3B50
+CDevice_KickOff                                 = 0x190B30
+D3DDevice_BeginPush                             = 0x190B00
+D3DDevice_BlockUntilVerticalBlank               = 0x18F170
+D3DDevice_Clear                                 = 0x18CE20
+D3DDevice_DrawIndexedVertices                   = 0x18BEE0
+D3DDevice_DrawVerticesUP                        = 0x18BD70
+D3DDevice_End                                   = 0x18C1C0
+D3DDevice_EndPush                               = 0x190B20
+D3DDevice_GetBackBuffer2                        = 0x18F540
+D3DDevice_GetDepthStencilSurface2               = 0x18F5B0
+D3DDevice_GetRenderTarget2                      = 0x18F590
+D3DDevice_LightEnable                           = 0x18FAC0
+D3DDevice_MakeSpace                             = 0x190FB0
+D3DDevice_SetGammaRamp                          = 0x18EE70
+D3DDevice_SetLight                              = 0x18F800
+D3DDevice_SetPalette                            = 0x18FDD0
+D3DDevice_SetPixelShader                        = 0x191F10
+D3DDevice_SetPixelShaderConstant                = 0x192110
+D3DDevice_SetRenderState_MultiSampleAntiAlias    = 0x18E7F0
+D3DDevice_SetRenderState_StencilFail            = 0x18E5B0
+D3DDevice_SetRenderTarget                       = 0x18F2C0  # offscreen target bound at 0xC4221
+D3DDevice_SetScreenSpaceOffset                  = 0x190370
+D3DDevice_SetTexture                            = 0x18FC20
+D3DDevice_SetTextureStageStateNotInline         = 0x18DCB0
+D3DDevice_SetTextureState_TexCoordIndex         = 0x18DAB0
+D3DDevice_SetTransform                          = 0x18EF00
+D3DDevice_SetVertexShader                       = 0x191C80
+D3DDevice_SetViewport                           = 0x18F5D0
+D3DDevice_Swap                                  = 0x18CC70
+D3D_BlockOnResource                             = 0x191030
+D3D_BlockOnTime                                 = 0x190D00
+D3D_InitDefaultState                            = 0x1968B0
+D3D_KickOffAndWaitForIdle                       = 0x191010
+D3D_MakeRequestedSpace                          = 0x190E70
+D3D_SetFence                                    = 0x190C50
+Direct3D_CreateDevice                           = 0x191E10
+IDirectSoundBuffer_SetMixBinVolumes             = 0x1BF8E1
+IDirectSoundBuffer_SetMixBins                   = 0x1BFE11
+IDirectSound_DownloadEffectsImage               = 0x1BF882
+XInputOpen                                      = 0x201992
+# XNET startup wrappers match the Xbox signatures and the title's call sites.
+WSAGetLastError                                 = 0x1F71E3
+WSAStartup                                      = 0x1F8D38
+XNetStartup                                     = 0x1F8D21
+
+# Unresolved entries referenced by the runtime. Zero leaves guest code in place.
+BinkGetSummary                                  = 0
+CDirectSoundStream_SetFilter                    = 0
+CDirectSoundStream_SetFormat                    = 0
+CDirectSoundStream_SetFrequency                 = 0
+CDirectSoundStream_SetHeadroom                  = 0
+CDirectSoundStream_SetI3DL2Source               = 0
+CDirectSoundStream_SetMaxDistance               = 0
+CDirectSoundStream_SetMinDistance               = 0
+CDirectSoundStream_SetMixBins                   = 0
+CDirectSoundStream_SetPosition                  = 0
+CDirectSoundStream_SetVelocity                  = 0
+DirectSoundUseFullHRTF                          = 0
+DirectSoundUseLightHRTF                         = 0
+IDirectSoundBuffer_SetAllParameters             = 0
+IDirectSoundBuffer_SetFilter                    = 0
+IDirectSoundBuffer_SetFormat                    = 0
+IDirectSoundBuffer_SetI3DL2Source               = 0
+IDirectSoundBuffer_SetLoopRegion                = 0
+IDirectSoundBuffer_SetMaxDistance               = 0
+IDirectSoundBuffer_SetMinDistance               = 0
+IDirectSoundBuffer_SetOutputBuffer              = 0
+IDirectSoundBuffer_SetPlayRegion                = 0
+IDirectSoundBuffer_SetPosition                  = 0
+IDirectSoundBuffer_SetRolloffCurve              = 0
+IDirectSoundBuffer_SetVelocity                  = 0
+IDirectSoundBuffer_StopEx                       = 0
+IDirectSoundStream_SetEG                        = 0
+IDirectSound_CommitDeferredSettings             = 0
+IDirectSound_CommitEffectData                   = 0
+IDirectSound_EnableHeadphones                   = 0
+IDirectSound_GetEffectData                      = 0
+IDirectSound_GetOutputLevels                    = 0
+IDirectSound_GetSpeakerConfig                   = 0
+IDirectSound_SetDistanceFactor                  = 0
+IDirectSound_SetDopplerFactor                   = 0
+IDirectSound_SetEffectData                      = 0
+IDirectSound_SetMixBinHeadroom                  = 0
+IDirectSound_SetOrientation                     = 0
+IDirectSound_SetPosition                        = 0
+IDirectSound_SetRolloffFactor                   = 0
+IDirectSound_SetVelocity                        = 0
+IDirectSound_SynchPlayback                      = 0
+XAudioDownloadEffectsImage                      = 0
+
+[data]
+D3D_Device                  = 0x19C760  # address passed as this by CreateDevice
+D3D_pDevice                 = 0x19C758  # written at 0x191E53
+D3D_DirtyFlags              = 0x19C2B8  # SetTexture, 0x18FCA1
+D3D_DeferredTextureState    = 0x19C2C0  # SetTextureStageStateNotInline, 0x18DCDC
+D3D_RenderState             = 0x19C4C0  # SetRenderStateNotInline, 0x18D28D
+D3D_SimpleRenderStateEncode = 0x2084B8  # SetRenderStateNotInline, 0x18D27A
+D3D_Streams                 = 0x19EC08  # SetStreamSource, 0x1918C2
+D3D_FvfShader               = 0x19EDE0  # default vertex shader installed by the device initializer at 0x19744B
+D3D_IndexData               = 0         # no verified address; leave SetIndices unmapped
+DSound_StreamVtable         = 0x21FD68  # initialized at 0x1BF04E
+DSound_StreamVtable2        = 0x21FD58  # initialized at 0x1BF054
+XPP_GamepadType             = 0x200A50  # passed by the guest to XInputOpen; see 0x1734A5
+XPP_MemoryUnitType          = 0x200B00  # device record used at 0x200C2C
+
+# Experimental autosave: queue after goal handling, then supply dedicated slots
+# to the game's writer only for a port-initiated request.
+[[hook]]
+at = 0x0E39E2
+call = "ThugQueueAutosave"
+
+[[hook]]
+at = 0x12571B
+call = "ThugAutosaveArguments"
+on_true = 0x125768
+
+# Select the original cheat effects after the game's flag check. The original
+# reporting code still runs whenever the user has enabled a retail cheat.
+[[hook]]
+at = 0x161E2A
+call = "ThugForceManual"
+on_true = 0x161E4E
+
+[[hook]]
+at = 0x15E75A
+call = "ThugForceLip"
+on_true = 0x15E77E
+
+[[hook]]
+at = 0x160B28
+call = "ThugForceRail"
+on_true = 0x160B4C
+
+[[hook]]
+at = 0x161DAA
+call = "ThugForceSkitch"
+on_true = 0x161DD2
+
+[[hook]]
+at = 0x16B7A3
+call = "ThugForceSpecial"
+on_true = 0x16B7C8
+
+[[hook]]
+at = 0x150FE0
+call = "ThugForceMoon"
+on_true = 0x151005
+
+[[hook]]
+at = 0x51FB3
+call = "ThugForceMoon"
+on_true = 0x51FFF

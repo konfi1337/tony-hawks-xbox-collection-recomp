@@ -1,0 +1,49 @@
+# Library layouts observed in the THUG retail v2 XBE (title 4156002D).
+# Addresses in the comments are virtual addresses in that executable.
+[layout]
+CDevice_Push              = 0x0     # 0x190C57 reads the current push pointer
+CDevice_PushThreshold     = 0x4     # 0x190C59 checks the push limit
+CDevice_BaseVertex        = 0x1C    # 0x18BEEE passes the base vertex to stream setup
+CDevice_IndexBuffer       = 0x79C   # 0x19759A loads the index resource during device teardown
+CDevice_ZScale            = 0x944   # 0x18D394 scales the viewport depth
+CDevice_SuperSampleX      = 0x958   # 0x18D0A5 scales the horizontal screen coordinate
+CDevice_SuperSampleY      = 0x95C   # 0x18D0DB scales the vertical screen coordinate
+CDevice_Transforms        = 0xC50   # 0x18EF16 selects a 64-byte matrix
+CDevice_Textures          = 0xF78   # 0x18FC30 reads a texture by stage
+CDevice_Palettes          = 0xF88   # 0x18FDDD reads a palette by stage
+CDevice_RenderTarget      = 0x19F4  # 0x18F596 loads the active color surface
+CDevice_Depth             = 0x19F8  # 0x18F5B6 loads the active depth surface
+CDevice_BackBuffer        = 0x1A04  # 0x18F570 loads back buffer 0
+CDevice_FrontBuffer       = 0x1A08  # 0x18F555 loads the front buffer (index 1 of that table)
+CDevice_SwapCount         = 0x2468  # 0x18CCD0 increments after a swap
+CDevice_Size              = 0x2490  # 0x191E8B clears 0x924 dwords on device creation failure
+CDevice_Flags             = 0x8     # 0x191E63 stores the device creation flags at device + 8
+CDevice_Time              = 0x2C    # 0x190C64 reads the device timestamp for a fence
+CDevice_PixelShader       = 0x780   # 0x191F10 reads the current pixel shader
+CDevice_VertexShader      = 0x790   # 0x19199F reads the current vertex shader
+CDevice_BackBufferScale   = 0x968   # 0x196B7B stores the horizontal scale, followed by the vertical scale
+CDevice_Viewport          = 0xED0   # 0x18D2D5 reads the viewport's X coordinate
+CDevice_ScreenSpaceOffset = 0xEE8   # 0x190383 stores the horizontal offset, followed by the vertical offset
+CDevice_AutoDepth         = 0x1A10  # 0x196907 reads the automatic depth buffer
+CDevice_VBlankCallback    = 0x1DA8  # 0x18F13A stores the callback
+CDevice_VBlankEvent       = 0x1DAC  # 0x18F187 takes the address of the wait event
+CDevice_DisplayFlags      = 0x1DCC  # 0x18C31B checks the video mode flags
+CDevice_VBlankCount       = 0x1DD8  # 0x18C397 reads the VBlank counter
+CDevice_GammaRamps        = 0x1DF4  # 0x18EEA0 uses miniport + 0x1DC (device + 0x1C18)
+CDevice_GammaPending      = 0x23F4  # 0x18EEE1 marks the pending ramp at miniport + 0x7DC
+DirtyFlags_Texture       = 0x4800  # 0x18FCA7 sets the texture dirty bits
+TextureState_Stage       = 32      # 0x18DCCB shifts the stage by 5 before indexing the table
+Stream_Size              = 12      # 0x19187A computes the stream index times 12
+Stream_Stride            = 0x0     # 0x1918C2 stores the stride
+Stream_Buffer            = 0x8     # 0x1918C8 stores the vertex buffer
+PixelShader_Definition   = 0x8     # 0x191EE4 stores the definition pointer
+
+CDirectSoundStream_Vtable  = 0x0
+CDirectSoundStream_Vtable2 = 0x4
+EffectsImage_Skip0         = 0x804  # 0x1C10B0 adds this dword count
+EffectsImage_Skip1         = 0x80C  # 0x1C10AA loads this dword count
+EffectsImage_Desc          = 0x818  # 0x1C10B9 computes the descriptor address
+
+XPP_Current  = 0x0
+XPP_Changed  = 0x4
+XPP_Previous = 0x8

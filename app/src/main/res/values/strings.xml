@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">THXC</string>
+    <string name="launcher_home_title" translatable="false">Tony Hawk’s Xbox Collection</string>
+    <string name="thug2_game_name">THUG2</string>
+</resources>

@@ -1,0 +1,11 @@
+# European retail revision, XDK 4039.
+[xbe]
+title = 0x41560004
+entry = 0x000EE78B
+out = "out/thps3-bringup/guest"
+partitions = 64
+code_sections = [".text", "D3D", "XGRPH", "DSOUND", "WMADECXM", "WMADEC", "XNET", "BINK", "BINK32", "BINK32A", "BINK16", "BINK4444", "BINK5551", "BINK16MX", "BINK16X2", "BINK16M", "BINK32MX", "BINK32X2", "BINK32M", "D3DX", "XPP", "DOLBY"]
+
+[functions]
+# Indirect call observed at 0x001DD6ED after the utility-drive diagnostic.
+"0x001DD46C" = ""

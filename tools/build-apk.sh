@@ -58,7 +58,7 @@ tree.write(os.environ['THXC_MANIFEST_OUTPUT'], encoding='utf-8', xml_declaration
 PY
 fi
 "$sdk_tools/aapt2" link --manifest "$manifest" --custom-package com.thxc.recomp -I "$platform" \
-    --min-sdk-version 29 --target-sdk-version 36 --version-code 89 --version-name "$version" \
+    --min-sdk-version 29 --target-sdk-version 36 --version-code 91 --version-name "$version" \
     "$out/resources.zip" -A "$root/app/src/main/assets" --java "$out/generated" -o "$out/resources.apk"
 
 find "$root/app/src/main/java" "$sdl/android-project/app/src/main/java" "$out/generated" \

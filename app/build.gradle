@@ -26,7 +26,7 @@ android {
         minSdk 29
         targetSdk 36
         // -PversionCode=<n> -PversionName=<name>: a release build sets them from its tag
-        versionCode project.hasProperty("versionCode") ? project.versionCode.toInteger() : 89
+        versionCode project.hasProperty("versionCode") ? project.versionCode.toInteger() : 91
         versionName project.hasProperty("versionName") ? project.versionName : rootProject.file("VERSION").text.trim()
         manifestPlaceholders = [appLabel: "@string/app_name"]
         // -PportVariantB: a second, side-by-side install for one-phone

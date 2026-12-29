@@ -153,11 +153,11 @@ public final class LauncherActivity extends Activity {
     }
 
     private enum GameTitle {
-        THUG2("Tony Hawk’s Underground 2", "title_logo.webp", "theme", "imageName", IMPORT_IMAGE),
-        THPS4("Tony Hawk’s Pro Skater 4", "thps4_logo.webp", "thps4Theme", PREF_THPS4_IMAGE, IMPORT_THPS4_IMAGE),
-        THUG("Tony Hawk’s Underground", "thug_logo.png", "thugTheme", "thugImage", IMPORT_THUG_IMAGE),
-        THAW("Tony Hawk’s American Wasteland", "thaw_logo.png", "thawTheme", "thawImage", IMPORT_THAW_IMAGE),
-        THPS3("Tony Hawk’s Pro Skater 3", "thps3_logo.png", "thps3Theme", "thps3Image", IMPORT_THPS3_IMAGE);
+        THUG2("Tony Hawk’s Underground 2", "badge_thug2.webp", "theme", "imageName", IMPORT_IMAGE),
+        THPS4("Tony Hawk’s Pro Skater 4", "badge_thps4.webp", "thps4Theme", PREF_THPS4_IMAGE, IMPORT_THPS4_IMAGE),
+        THUG("Tony Hawk’s Underground", "badge_thug.webp", "thugTheme", "thugImage", IMPORT_THUG_IMAGE),
+        THAW("Tony Hawk’s American Wasteland", "badge_thaw.webp", "thawTheme", "thawImage", IMPORT_THAW_IMAGE),
+        THPS3("Tony Hawk’s Pro Skater 3", "badge_thps3.webp", "thps3Theme", "thps3Image", IMPORT_THPS3_IMAGE);
 
         final String title;
         final String logo;
@@ -199,8 +199,6 @@ public final class LauncherActivity extends Activity {
         THUG_MUSKA(Message.CHAD_MUSKA, "thug_muska.webp", 0xFFFFB784, GameTitle.THUG),
         THUG_MULLEN(Message.THPS4_RODNEY, "thug_mullen.webp", 0xFFC9DACF, GameTitle.THUG),
         THUG_HAWK(Message.TONY_HAWK, "thug_hawk.webp", 0xFFFFCD93, GameTitle.THUG),
-        THAW_PLAYLIST(Message.THAW_PLAYLIST, "thaw_playlist.jpg", 0xFFFFD35C, GameTitle.THAW),
-        THAW_HOLLYWOOD(Message.THAW_HOLLYWOOD, "thaw_hollywood.jpg", 0xFFFF8CBC, GameTitle.THAW),
         THAW_LA_SUNSET(Message.THAW_LA_SUNSET, "thaw_la_sunset.webp", 0xFFFFB46B, GameTitle.THAW),
         THAW_CONCRETE_CHANNEL(Message.THAW_CONCRETE_CHANNEL, "thaw_concrete_channel.webp", 0xFF79E0EB, GameTitle.THAW),
         THAW_NEON_SKATESHOP(Message.THAW_NEON_SKATESHOP, "thaw_neon_skateshop.webp", 0xFFFF85B6, GameTitle.THAW);
@@ -586,11 +584,6 @@ public final class LauncherActivity extends Activity {
                 "No se pudo guardar el tema de botones.",
                 "Não foi possível salvar o tema dos botões."),
         CHAD_MUSKA("Чад Маска", "Chad Muska"),
-        THAW_PLAYLIST("Плейлист скейтеров", "Skaters’ Playlist",
-                "Daftar putar skater",
-                "Lista de los skaters",
-                "Playlist dos skatistas"),
-        THAW_HOLLYWOOD("Голливуд", "Hollywood"),
         THAW_LA_SUNSET("Закат в Лос-Анджелесе", "Los Angeles Sunset",
                 "Senja Los Angeles",
                 "Atardecer en Los Ángeles",
@@ -1239,7 +1232,7 @@ public final class LauncherActivity extends Activity {
             return wordmark;
         }
         ImageView title = new ImageView(this);
-        title.setImageBitmap(loadArtwork(game.logo, landscape && game != GameTitle.THAW ? 2 : 1));
+        title.setImageBitmap(loadArtwork(game.logo, 1));
         title.setScaleType(ImageView.ScaleType.FIT_CENTER);
         title.setAdjustViewBounds(true);
         title.setMaxHeight(dp(landscape ? (getResources().getConfiguration().screenHeightDp < 420 ? 92 : 126) : 148));
